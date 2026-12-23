@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b13"><title>ZF·APEX AI CORE · XAUUSD V3.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070b13;color:#e8eef8;font-family:Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #203047;padding:8px 0 16px;gap:8px}
+.brand{font-weight:800;letter-spacing:1px}
+.brand span{color:#f5b942}
+.tag{font-size:10px;color:#00d9a0;border:1px solid #236b5b;padding:7px 9px;border-radius:20px;white-space:nowrap}
+.hero{padding:20px 0 14px}
+.hero small,.label{font-size:10px;letter-spacing:.9px;color:#7e90aa}
+.hero h1{font-size:24px;margin:7px 0}
+.hero h1 span{color:#f5b942}
+.panel{background:#101a29;border:1px solid #24354b;border-radius:13px;padding:15px;margin:12px 0}
+.panel h3{margin:0 0 8px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.pair-pill{font-size:10px;font-weight:bold;color:#f5b942;border:1px solid #f5b94266;background:#f5b94214;padding:5px 10px;border-radius:20px;letter-spacing:.4px;white-space:nowrap}
+.row button,select,input{background:#09111d;border:1px solid #2a3c53;color:#dce8f8;padding:10px;border-radius:8px}
+.row button{font-size:11px;cursor:pointer;min-width:50px}
+.row button.active{border-color:#f5b942;color:#f5b942;background:#f5b94214;font-weight:bold}
+.row button.btn-buy.active{border-color:#13d9a0;color:#13d9a0;background:#13d9a018;font-weight:bold}
+.row button.btn-sell.active{border-color:#ff6685;color:#ff6685;background:#ff668518;font-weight:bold}
+.btn-mini{padding:6px 10px!important;font-size:10px!important;min-width:44px!important}
+.btn-apply{background:#f5b94220;border:1px solid #f5b94277;color:#f5b942;padding:6px 10px;font-size:10px;border-radius:6px;margin-top:6px;cursor:pointer;font-weight:bold}
+.btn-export{background:#09111d;border:1px solid #2a3c53;color:#00d9a0;padding:7px 11px;font-size:11px;border-radius:7px;cursor:pointer;font-weight:bold}
+.field{display:block;font-size:10px;color:#8294ac;margin:11px 0 5px;letter-spacing:.4px}
+select,input{width:100%;font-size:14px;min-width:0}
+input[type="file"]{font-size:12px;padding:9px}
+input[readonly]{color:#f5b942;font-weight:bold;border-color:#f5b94244}
+.primary{background:#f5b942!important;color:#0b111c!important;border:0!important;font-weight:bold;cursor:pointer;border-radius:8px;padding:12px;width:100%;font-size:13px}
+.secondary{background:#09111d;color:#f5b942;border:1px solid #f5b94266;font-weight:bold;cursor:pointer;border-radius:8px;padding:11px;width:100%;margin-top:10px;font-size:12px}
+.btn-split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn-buy-solid{background:#13d9a01f;color:#13d9a0;border:1px solid #13d9a066;font-weight:bold;cursor:pointer;border-radius:8px;padding:10px;font-size:12px}
+.btn-sell-solid{background:#ff66851f;color:#ff8297;border:1px solid #ff668566;font-weight:bold;cursor:pointer;border-radius:8px;padding:10px;font-size:12px}
+.chart{background:#08111c;border:1px solid #203047;border-radius:9px;padding:10px;margin-top:12px}
+.tv-box{width:100%;height:410px;margin-top:8px;border-radius:7px;overflow:hidden;background:#0f172a}
+.tradingview-widget-copyright{text-align:right;font-size:10px;line-height:16px;padding:4px 2px 0}
+.tradingview-widget-copyright a{color:#7e90aa;text-decoration:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid2 .field{margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.res-box{background:#0b1420;border:1px solid #26384e;border-radius:9px;padding:10px;min-width:0}
+.res-box.sl{border-color:#ff668555}
+.res-box.tp{border-color:#13d9a055}
+.res-box.rr{border-color:#f5b94244}
+.res-box .label{display:block;font-size:9px}
+.res-box b{display:block;font-size:15px;margin:5px 0 2px;color:#e8eef8;word-break:break-word}
+.res-box.sl b{color:#ff8297}
+.res-box.tp b{color:#13d9a0}
+.res-box.rr b{color:#f5b942}
+.res-box small{font-size:10px;color:#8294ac;display:block;line-height:1.4}
+.verdict-box{background:#0b1420;border:1px solid #26384e;border-radius:11px;padding:14px;margin-top:14px}
+.verdict-box.buy{border-color:#13d9a088;background:#091f1c}
+.verdict-box.sell{border-color:#ff668588;background:#22101a}
+.verdict-box.wait{border-color:#f5b94266;background:#1a1710}
+.verdict-title{font-size:20px;font-weight:800;letter-spacing:.5px}
+.verdict-box.buy .verdict-title{color:#13d9a0}
+.verdict-box.sell .verdict-title{color:#ff8297}
+.verdict-box.wait .verdict-title{color:#f5b942}
+.prob-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#1a2738;margin:10px 0 6px}
+.prob-buy{background:#13d9a0;height:100%;transition:width .25s}
+.prob-sell{background:#ff6685;height:100%;transition:width .25s}
+.bd-list{margin:10px 0 0;padding:0;list-style:none}
+.bd-list li{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:5px 0;border-top:1px solid #203047;color:#c7d4e6}
+.bd-list li span:last-child{font-weight:bold;white-space:nowrap}
+.ind-box{background:#0b1420;border:1px solid #24354b;border-radius:8px;padding:8px;min-width:0}
+.ind-box .label{font-size:9px;display:block}
+.ind-box b{display:block;font-size:13px;margin-top:3px;color:#e8eef8;word-break:break-word}
+.ind-box small{display:block;font-size:9px;color:#8294ac;margin-top:2px}
+.mc-svg-wrap{background:#08111c;border:1px solid #203047;border-radius:9px;padding:8px;margin-top:12px}
+.mc-svg-wrap svg{width:100%;height:auto;display:block}
+.mc-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:#aab8ca;margin-top:6px}
+.mc-legend span::before{content:"";display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.leg-p90::before{background:#13d9a0}.leg-p50::before{background:#f5b942}.leg-p10::before{background:#ff6685}
+.tf-chip{background:#09111d;border:1px solid #26384e;border-radius:8px;padding:7px;font-size:10px;text-align:center}
+.tf-chip b{display:block;font-size:12px;color:#f5b942;margin-top:2px}
+.calc-warn{background:#ff668516;border:1px solid #ff668566;color:#ff9bae;font-size:11px;padding:8px 10px;border-radius:8px;margin-top:10px;line-height:1.5}
+.calc-ok{background:#13d9a016;border:1px solid #13d9a066;color:#7ef0cf;font-size:11px;padding:8px 10px;border-radius:8px;margin-top:10px;line-height:1.5}
+.calc-note,.notice{color:#d5b875;font-size:10px;line-height:1.55;margin:10px 0 0}
+.muted{color:#8294ac;font-size:11px;line-height:1.6}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.tabs button{padding:11px 2px;background:#101a29;border:1px solid #26384e;color:#aab8ca;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold}
+.tabs button.active{color:#f5b942;border-color:#f5b942;background:#f5b94210}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{background:#0b1420;border:1px solid #26384e;padding:13px;border-radius:10px}
+.stat b{display:block;font-size:20px;color:#f5b942;margin:7px 0;word-break:break-word}
+.trade{position:relative;background:#0a121e;border:1px solid #26384e;border-radius:9px;padding:12px;margin:9px 0}
+.trade b{font-size:13px}
+.trade small{color:#8193aa}
+.trade button{float:right;background:none;border:0;color:#ff8297;cursor:pointer}
+.pos{color:#13d9a0!important}.neg{color:#ff8297!important}.neu{color:#d5b875!important}
+footer{text-align:center;color:#60738c;font-size:9px;padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">ZF·APEX <span>QUANT CORE</span></div><div class="tag">XAUUSD · V3.0</div></header>
+<section class="hero"><small>CLIENT-SIDE QUANT WORKSPACE · TANPA API EKSTERNAL</small><h1>XAUUSD <span>Workspace</span></h1><div class="muted">Chart live TradingView, kalkulator lot/TP/SL, mesin konfluensi Bayesian, pembaca CSV MT5, Kelly &amp; Monte Carlo.</div></section>
+<nav class="tabs">
+  <button id="tab-home" class="active" onclick="showTab('home',this)">Dashboard</button>
+  <button id="tab-analysis" onclick="showTab('analysis',this)">Analisis</button>
+  <button id="tab-journal" onclick="showTab('journal',this)">Jurnal</button>
+  <button id="tab-guide" onclick="showTab('guide',this)">Panduan</button>
+</nav>
+
+<!-- ===================== TAB 1: DASHBOARD ===================== -->
+<section id="home">
+<div class="panel">
+  <div class="row between"><span class="label">INSTRUMEN AKTIF</span><span class="pair-pill">XAUUSD · GOLD</span></div>
+  <label class="field">TIMEFRAME</label>
+  <div class="row" id="frames"></div>
+  <div class="chart">
+    <div class="row between"><span class="label">GRAFIK LIVE XAUUSD</span><span class="label" id="chart-meta">OANDA:XAUUSD · H1</span></div>
+    <div id="tv-chart-box" class="tv-box"></div>
+  </div>
+  <p class="notice">Harga live bersumber dari widget publik TradingView (OANDA:XAUUSD), bukan feed langsung MT5 atau broker, sehingga angka bisa berselisih tipis.</p>
+</div>
+
+<div class="panel" id="calc-panel">
+  <div class="row between">
+    <div>
+      <div class="label">KALKULATOR RISIKO</div>
+      <h3 style="margin:3px 0 0">Lot, TP &amp; SL XAUUSD</h3>
+    </div>
+    <span class="pair-pill" id="calc-acct-badge">STD · 100 oz</span>
+  </div>
+
+  <label class="field">ARAH &amp; TIPE AKUN</label>
+  <div class="row">
+    <button type="button" id="btn-buy" class="btn-buy active" onclick="setCalcSide('BUY')">BUY</button>
+    <button type="button" id="btn-sell" class="btn-sell" onclick="setCalcSide('SELL')">SELL</button>
+    <button type="button" id="btn-std" class="active" onclick="setCalcAcct('STD')">Standard (USD)</button>
+    <button type="button" id="btn-cent" onclick="setCalcAcct('CENT')">Cent (USC)</button>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <label class="field" id="bal-label">SALDO AKUN (USD)</label>
+      <input id="calc-bal" type="text" inputmode="decimal" placeholder="Contoh 1000" oninput="updateCalc()">
+    </div>
+    <div>
+      <label class="field">TARGET RISIKO (%)</label>
+      <input id="calc-risk" type="text" inputmode="decimal" value="1" placeholder="1" oninput="updateCalc()">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <label class="field">LOT MANUAL</label>
+      <input id="calc-lot" type="text" inputmode="decimal" value="0.01" placeholder="0.01" oninput="updateCalc()">
+      <div class="row chip-row" id="lot-presets">
+        <button type="button" class="btn-mini" onclick="setLotPreset('0.01')">0.01</button>
+        <button type="button" class="btn-mini" onclick="setLotPreset('0.02')">0.02</button>
+        <button type="button" class="btn-mini" onclick="setLotPreset('0.03')">0.03</button>
+        <button type="button" class="btn-mini" onclick="setLotPreset('0.05')">0.05</button>
+      </div>
+    </div>
+    <div>
+      <label class="field">PRESET R:R OTOMATIS (TP)</label>
+      <div class="row chip-row" style="margin-top:0">
+        <button type="button" class="btn-mini" data-rr="1" onclick="applyRR(1)">1:1</button>
+        <button type="button" class="btn-mini" data-rr="1.5" onclick="applyRR(1.5)">1:1.5</button>
+        <button type="button" class="btn-mini active" data-rr="2" onclick="applyRR(2)">1:2</button>
+        <button type="button" class="btn-mini" data-rr="3" onclick="applyRR(3)">1:3</button>
+      </div>
+      <div class="muted" style="font-size:10px;margin-top:6px">Isi Entry &amp; SL untuk hitung TP otomatis.</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <label class="field">HARGA ENTRY</label>
+      <input id="calc-entry" type="text" inputmode="decimal" placeholder="Contoh 3850.00" oninput="onEntryOrSLChange()">
+    </div>
+    <div>
+      <label class="field">STOP LOSS (SL)</label>
+      <input id="calc-sl" type="text" inputmode="decimal" placeholder="Contoh 3840.00" oninput="onEntryOrSLChange()">
+    </div>
+  </div>
+
+  <label class="field">TAKE PROFIT (TP) — OTOMATIS / MANUAL</label>
+  <input id="calc-tp" type="text" inputmode="decimal" placeholder="Terisi otomatis dari R:R atau ketik manual" oninput="onManualTP()">
+
+  <div id="calc-warn" class="calc-warn" hidden></div>
+
+  <div class="res-grid">
+    <div class="res-box sl"><span class="label">RISIKO (SL)</span><b id="out-sl-money">-</b><small id="out-sl-meta">Isi Entry &amp; SL</small></div>
+    <div class="res-box tp"><span class="label">POTENSI (TP)</span><b id="out-tp-money">-</b><small id="out-tp-meta">Isi Entry &amp; TP</small></div>
+    <div class="res-box rr"><span class="label">RASIO R:R AKTUAL</span><b id="out-rr">-</b><small id="out-rr-meta">Perlu Entry, SL &amp; TP</small></div>
+    <div class="res-box">
+      <span class="label">SARAN LOT (SESUAI %)</span><b id="out-lot-sug">-</b><small id="out-lot-meta">Isi Saldo, Risiko % &amp; SL</small>
+      <button type="button" id="btn-use-lot" class="btn-apply" hidden onclick="applySuggestedLot()">Pakai Lot</button>
+    </div>
+  </div>
+
+  <button type="button" class="secondary" onclick="sendCalcToJournal()">Kirim Rencana ke Tab Jurnal →</button>
+  <p class="calc-note">Asumsi 2 desimal ($0.01 = 1 poin). Standard: 1 lot = 100 oz (USD). Cent: 1 lot = 1 oz (USC, 100 USC = $1). Belum termasuk spread, komisi, atau swap—cocokkan dengan <i>Contract Size</i> MT5.</p>
+</div>
+
+<div class="statgrid">
+  <div class="stat"><span class="label">TOTAL CATATAN</span><b id="total">0</b><small class="muted">latihan simulasi</small></div>
+  <div class="stat"><span class="label">WIN / LOSS</span><b id="wl">0 / 0</b><small class="muted">berdasarkan jurnal</small></div>
+  <div class="stat"><span class="label">WIN RATE</span><b id="home-wr">-</b><small class="muted">dari catatan jurnal</small></div>
+  <div class="stat"><span class="label">PROFIT FACTOR</span><b id="home-pf">-</b><small class="muted">gross win / loss</small></div>
+</div>
+</section>
+
+<!-- ===================== TAB 2: ANALISIS KUANTITATIF ===================== -->
+<section id="analysis" hidden>
+<div class="panel">
+  <div class="row between">
+    <div>
+      <div class="label">OPSIONAL · 100% LOKAL DI BROWSER</div>
+      <h3 style="margin:3px 0 0">Auto-Baca CSV Candle MT5</h3>
+    </div>
+    <span class="pair-pill">OFFLINE PARSER</span>
+  </div>
+  <p class="muted" style="margin:6px 0 8px">Unggah file export OHLC XAUUSD dari MT5 Desktop (<i>View → Symbols → Bars → Export Bars</i>) atau TradingView CSV (format <code>Tab</code>, <code>;</code>, atau <code>,</code>). File diproses lokal di perangkatmu, tidak diunggah ke server mana pun.</p>
+  <input type="file" id="csv-file" accept=".csv,.txt" onchange="handleCSVFile(event)">
+  <div id="csv-status" class="muted" style="margin-top:8px">Belum ada file CSV dimuat. Kamu tetap bisa mengisi parameter secara manual di bawah.</div>
+  <div id="csv-indicators" hidden style="margin-top:10px"></div>
+</div>
+
+<div class="panel">
+  <div class="row between">
+    <div>
+      <div class="label">MESIN KUANTITATIF LOKAL</div>
+      <h3 style="margin:3px 0 0">Skor Konfluensi &amp; Bayesian</h3>
+    </div>
+    <span class="pair-pill" id="adx-regime-pill">ADX · TRANSISI</span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <label class="field">TREN HTF (H4 / D1)</label>
+      <select id="an-htf" onchange="updateAnalysis()">
+        <option value="bull">Uptrend (Bullish)</option>
+        <option value="neutral" selected>Sideways / Transisi</option>
+        <option value="bear">Downtrend (Bearish)</option>
+      </select>
+    </div>
+    <div>
+      <label class="field">STRUKTUR / SMC</label>
+      <select id="an-smc" onchange="updateAnalysis()">
+        <option value="bull">Bullish BOS / CHoCH</option>
+        <option value="neutral" selected>Netral / Range</option>
+        <option value="bear">Bearish BOS / CHoCH</option>
+      </select>
+    </div>
+    <div>
+      <label class="field">POSISI EMA (20 vs 50)</label>
+      <select id="an-ema" onchange="updateAnalysis()">
+        <option value="bull">EMA20 &gt; EMA50 (Bull)</option>
+        <option value="neutral" selected>Datar / Bersilangan</option>
+        <option value="bear">EMA20 &lt; EMA50 (Bear)</option>
+      </select>
+    </div>
+    <div>
+      <label class="field">PRICE ACTION / FVG</label>
+      <select id="an-pa" onchange="updateAnalysis()">
+        <option value="bull">Bullish Rejection / FVG</option>
+        <option value="neutral" selected>Belum ada konfirmasi</option>
+        <option value="bear">Bearish Rejection / FVG</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div>
+      <label class="field">RSI (14)</label>
+      <input id="an-rsi" type="text" inputmode="decimal" value="50" oninput="updateAnalysis()">
+    </div>
+    <div>
+      <label class="field">ADX (14)</label>
+      <input id="an-adx" type="text" inputmode="decimal" value="22" oninput="updateAnalysis()">
+    </div>
+    <div>
+      <label class="field">PRIOR BUY (%)</label>
+      <input id="an-prior" type="text" inputmode="decimal" value="50" oninput="updateAnalysis()">
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <label class="field">HARGA ACUAN / CLOSE (USD)</label>
+      <input id="an-price" type="text" inputmode="decimal" placeholder="Opsional, misal 3850.00" oninput="updateAnalysis()">
+    </div>
+    <div>
+      <label class="field">ATR (14) DALAM USD</label>
+      <input id="an-atr" type="text" inputmode="decimal" placeholder="Opsional, misal 12.50" oninput="updateAnalysis()">
+    </div>
+  </div>
+
+  <div id="an-verdict" class="verdict-box wait">
+    <div class="row between">
+      <div>
+        <div class="label">KEPUTUSAN KUANTITATIF</div>
+        <div class="verdict-title" id="an-verdict-text">WAIT / NETRAL</div>
+      </div>
+      <div style="text-align:right">
+        <div class="label">SKOR KONFLUENSI</div>
+        <b style="font-size:20px" id="an-score-text">0 / 100</b>
+      </div>
+    </div>
+    <div class="prob-bar">
+      <div class="prob-buy" id="an-bar-buy" style="width:50%"></div>
+      <div class="prob-sell" id="an-bar-sell" style="width:50%"></div>
+    </div>
+    <div class="row between" style="font-size:11px;font-weight:bold">
+      <span class="pos" id="an-prob-buy">BUY: 50.0%</span>
+      <span class="neg" id="an-prob-sell">SELL: 50.0%</span>
+    </div>
+    <ul class="bd-list" id="an-breakdown"></ul>
+  </div>
+
+  <div id="an-atr-box" hidden style="margin-top:12px">
+    <div class="label" style="margin-bottom:6px">LEVEL VOLATILITAS ATR (SL 1.5×ATR · TP 3.0×ATR · R:R 1:2)</div>
+    <div class="res-grid" style="margin-top:0">
+      <div class="res-box"><span class="label">SKENARIO BUY</span><b id="atr-buy-txt">-</b><small id="atr-buy-meta">-</small></div>
+      <div class="res-box"><span class="label">SKENARIO SELL</span><b id="atr-sell-txt">-</b><small id="atr-sell-meta">-</small></div>
+    </div>
+    <div class="btn-split">
+      <button type="button" class="btn-buy-solid" onclick="sendAnalysisToCalc('BUY')">Kirim BUY ke Kalkulator →</button>
+      <button type="button" class="btn-sell-solid" onclick="sendAnalysisToCalc('SELL')">Kirim SELL ke Kalkulator →</button>
+    </div>
+  </div>
+
+  <p class="calc-note">Mesin ini menerapkan skor berbobot + pembaruan Bayesian log-odds (<i>rule-based</i>), bukan AI LLM cloud dan bukan sinyal jaminan profit. Syarat bias aktif: |skor| ≥ 35 dan probabilitas ≥ 65%.</p>
+</div>
+</section>
+
+<!-- ===================== TAB 3: JURNAL & EVALUASI ===================== -->
+<section id="journal" hidden>
+<div class="panel">
+  <div class="row between">
+    <div>
+      <div class="label">EVALUASI STATISTIK OTOMATIS</div>
+      <h3 style="margin:3px 0 0">Performa &amp; Fractional Kelly</h3>
+    </div>
+    <span class="pair-pill" id="ev-sample-pill">0 TRADE</span>
+  </div>
+  <div class="res-grid">
+    <div class="res-box"><span class="label">WIN RATE</span><b id="ev-wr">-</b><small id="ev-wl">0 Win / 0 Loss</small></div>
+    <div class="res-box rr"><span class="label">PROFIT FACTOR</span><b id="ev-pf">-</b><small id="ev-payoff">Payoff (b): -</small></div>
+    <div class="res-box"><span class="label">EXPECTANCY / TRADE</span><b id="ev-exp">-</b><small id="ev-avg">Avg W/L: -</small></div>
+    <div class="res-box"><span class="label">QUARTER KELLY (0.25×)</span><b id="ev-kelly">-</b><small id="ev-kelly-meta">Perlu sampel &amp; loss</small></div>
+  </div>
+  <div id="ev-tf-wrap" style="margin-top:12px" hidden>
+    <div class="label" style="margin-bottom:6px">WIN RATE PER TIMEFRAME</div>
+    <div class="grid3" id="ev-tf-grid"></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="row between">
+    <div>
+      <div class="label">PROYEKSI RISIKO &amp; DRAWDOWN</div>
+      <h3 style="margin:3px 0 0">Simulasi Monte Carlo</h3>
+    </div>
+    <span class="pair-pill" id="mc-mode-pill">MODE DEFAULT</span>
+  </div>
+  <div class="grid2">
+    <div><label class="field">SALDO AWAL</label><input id="mc-bal" type="text" inputmode="decimal" value="1000"></div>
+    <div><label class="field">RISIKO / TRADE (%)</label><input id="mc-risk" type="text" inputmode="decimal" value="1"></div>
+    <div><label class="field">JUMLAH ITERASI</label><select id="mc-runs"><option value="500" selected>500 simulasi</option><option value="1000">1.000 simulasi</option></select></div>
+    <div><label class="field">HORIZON TRADE</label><select id="mc-trades"><option value="30" selected>30 trade</option><option value="50">50 trade</option><option value="100">100 trade</option></select></div>
+  </div>
+  <button type="button" class="primary" style="margin-top:12px" onclick="runMonteCarlo()">Jalankan Simulasi Monte Carlo</button>
+  <div id="mc-source-note" class="muted" style="margin-top:8px"></div>
+  <div id="mc-output" hidden>
+    <div class="mc-svg-wrap">
+      <svg id="mc-svg" viewBox="0 0 340 165" aria-label="Grafik Monte Carlo"></svg>
+      <div class="mc-legend">
+        <span class="leg-p90">Optimis (P90)</span>
+        <span class="leg-p50">Median (P50)</span>
+        <span class="leg-p10">Konservatif (P10)</span>
+      </div>
+    </div>
+    <div class="res-grid">
+      <div class="res-box rr"><span class="label">MEDIAN AKHIR (P50)</span><b id="mc-p50">-</b><small id="mc-p90-p10">-</small></div>
+      <div class="res-box sl"><span class="label">MAX DRAWDOWN (P95)</span><b id="mc-dd95">-</b><small id="mc-dd50">-</small></div>
+      <div class="res-box"><span class="label">RISIKO DD ≥ 20%</span><b id="mc-ruin">-</b><small>peluang penurunan ≥20%</small></div>
+      <div class="res-box tp"><span class="label">PARAMETER DIPAKAI</span><b id="mc-param">-</b><small id="mc-param-sub">-</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="row between" style="margin-bottom:6px">
+    <h3 style="margin:0">Tambah catatan latihan XAUUSD</h3>
+    <button type="button" class="btn-export" onclick="exportJournalCSV()">Export CSV</button>
+  </div>
+  <form id="tradeForm">
+    <label class="field">Instrumen</label><input id="instrument" value="XAUUSD" readonly>
+    <div class="grid2">
+      <div><label class="field">Timeframe</label><select id="tf"><option>M15</option><option>M30</option><option selected>H1</option><option>H4</option><option>D1</option></select></div>
+      <div><label class="field">Posisi</label><select id="side"><option>BUY</option><option>SELL</option></select></div>
+      <div><label class="field">Harga masuk (simulasi)</label><input id="entry" required placeholder="Contoh 3850.00" inputmode="decimal"></div>
+      <div><label class="field">Harga keluar (simulasi)</label><input id="exit" required placeholder="Contoh 3870.00" inputmode="decimal"></div>
+    </div>
+    <label class="field">Catatan analisis</label><input id="note" placeholder="Alasan masuk / evaluasi XAUUSD">
+    <button class="primary" style="margin-top:12px">Simpan catatan XAUUSD</button>
+  </form>
+</div>
+<div id="trades"></div>
+</section>
+
+<!-- ===================== TAB 4: PANDUAN ===================== -->
+<section id="guide" hidden>
+<div class="panel">
+  <h3>Panduan ZF·APEX Quant Core V3.0</h3>
+  <p class="muted"><b>Kenapa lokal (tanpa AI cloud)?</b> Repositori GitHub Pages bersifat publik sehingga tidak aman menyimpan API key. Mesin kuantitatif lokal memakai rumus statistik transparan (EMA, RSI, ATR, ADX, Bollinger, Chandelier, Fibonacci, SMC, Bayesian, Kelly, Monte Carlo) yang berjalan cepat dan gratis di Chrome HP maupun laptop.</p>
+  <p class="muted"><b>Cara export CSV dari MT5 Desktop:</b> Tekan <code>Ctrl+U</code> (<i>View → Symbols</i>) → pilih <code>XAUUSD</code> → tab <b>Bars</b> → pilih timeframe (misal H1) &amp; rentang tanggal → klik <b>Request</b> → klik <b>Export Bars</b> → simpan sebagai <code>.csv</code>, lalu unggah di tab <b>Analisis</b>. Minimal disarankan 60–250 candle agar EMA200 dan ADX akurat.</p>
+  <p class="muted"><b>Skor Konfluensi &amp; Bayesian:</b> Nilai prior default 50% (netral). Setiap konfluensi (Tren HTF, SMC, EMA, RSI adaptif ADX, Price Action) memperbarui peluang dengan <i>likelihood ratio</i>. Status <b>BIAS BUY/SELL</b> muncul bila |skor| ≥ 35 dan probabilitas ≥ 65%.</p>
+  <p class="muted"><b>Fractional Kelly &amp; Monte Carlo:</b> Full Kelly sering terlalu agresif untuk XAUUSD; gunakan acuan konservatif <b>Quarter Kelly (0.25×)</b> yang dibatasi maksimum 3% risiko per transaksi. Jika jurnal berisi kurang dari 5 catatan, Monte Carlo memakai parameter simulasi default (Win Rate 50%, R:R 1:2).</p>
+  <p class="muted"><b>Standard vs Cent:</b> Standard (100 oz/lot) bergerak $1 per kenaikan $1.00 emas untuk 0.01 lot. Cent (1 oz/lot) bergerak 1 USC ($0.01) per kenaikan $1.00 emas untuk 0.01 lot. Selalu cocokkan dengan <i>Contract Size</i> MT5 broker dan harga feed eksekusi.</p>
+</div>
+</section>
+
+<footer>ZF·APEX QUANT CORE V3.0 · XAUUSD ANALISIS KUANTITATIF LOKAL · BUKAN SARAN INVESTASI</footer>
+</div>
+
+<script>
+const TV_SYMBOL='OANDA:XAUUSD';
+const frames=['M15','M30','H1','H4','D1'];
+const TV_INTERVALS={M15:'15',M30:'30',H1:'60',H4:'240',D1:'D'};
+
+let frame='H1',trades=[];
+let calcSide='BUY',calcAcct='STD',activeRR=2,lastSuggestedLot=null;
+let lastAnalysisATR=null;
+
+try{trades=JSON.parse(localStorage.getItem('zf-apex-journal')||'[]')}catch(e){}
+
+function esc(v){
+  return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function parseNum(raw){
+  const s=String(raw??'').trim().replace(',','.');
+  if(!s)return NaN;
+  const n=Number(s);
+  return Number.isFinite(n)?n:NaN;
+}
+
+function fmtMoney(val,acct){
+  if(acct==='CENT')return `${val.toFixed(1)} USC ($${(val/100).toFixed(2)})`;
+  return `$${val.toFixed(2)}`;
+}
+
+function fmtPoints(dist){
+  const pts=Math.round(dist*100);
+  return `$${dist.toFixed(2)} (${pts.toLocaleString('id-ID')} poin)`;
+}
+
+/* --- CHART & TIMEFRAME --- */
+function renderChoices(){
+  document.getElementById('frames').innerHTML=frames.map(f=>`<button type="button" class="${f===frame?'active':''}" onclick="selectFrame('${f}')">${f}</button>`).join('');
+}
+
+function selectFrame(f){
+  frame=f;
+  const tfEl=document.getElementById('tf');
+  if(tfEl)tfEl.value=f;
+  renderChoices();
+  renderChart();
+}
+
+function renderChart(){
+  const tvInterval=TV_INTERVALS[frame]||'60';
+  document.getElementById('chart-meta').textContent=`${TV_SYMBOL} · ${frame}`;
+  const box=document.getElementById('tv-chart-box');
+  if(!box)return;
+  box.innerHTML='';
+
+  const container=document.createElement('div');
+  container.className='tradingview-widget-container';
+  container.style.cssText='height:100%;width:100%';
+
+  const widget=document.createElement('div');
+  widget.className='tradingview-widget-container__widget';
+  widget.style.cssText='height:calc(100% - 24px);width:100%';
+
+  const copyright=document.createElement('div');
+  copyright.className='tradingview-widget-copyright';
+  copyright.innerHTML='<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Data chart by TradingView</a>';
+
+  const script=document.createElement('script');
+  script.type='text/javascript';
+  script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+  script.async=true;
+  script.textContent=JSON.stringify({
+    autosize:true,symbol:TV_SYMBOL,interval:tvInterval,timezone:'Asia/Jakarta',
+    theme:'dark',style:'1',locale:'id',allow_symbol_change:false,calendar:false,
+    hide_side_toolbar:true,support_host:'https://www.tradingview.com'
+  });
+
+  container.appendChild(widget);
+  container.appendChild(copyright);
+  container.appendChild(script);
+  box.appendChild(container);
+}
+
+/* --- KALKULATOR LOT & TP/SL --- */
+function setCalcSide(side){
+  calcSide=side;
+  document.getElementById('btn-buy').classList.toggle('active',side==='BUY');
+  document.getElementById('btn-sell').classList.toggle('active',side==='SELL');
+  if(activeRR!==null)recalcAutoTP();
+  updateCalc();
+}
+
+function setCalcAcct(acct){
+  calcAcct=acct;
+  document.getElementById('btn-std').classList.toggle('active',acct==='STD');
+  document.getElementById('btn-cent').classList.toggle('active',acct==='CENT');
+  document.getElementById('calc-acct-badge').textContent=acct==='CENT'?'CENT · 1 oz':'STD · 100 oz';
+  document.getElementById('bal-label').textContent=acct==='CENT'?'SALDO AKUN (USC)':'SALDO AKUN (USD)';
+  updateCalc();
+}
+
+function setLotPreset(val){
+  document.getElementById('calc-lot').value=val;
+  updateCalc();
+}
+
+function syncRRButtons(){
+  document.querySelectorAll('[data-rr]').forEach(btn=>{
+    btn.classList.toggle('active',activeRR!==null&&Number(btn.dataset.rr)===activeRR);
+  });
+}
+
+function applyRR(ratio){
+  activeRR=ratio;
+  syncRRButtons();
+  recalcAutoTP();
+  updateCalc();
+}
+
+function recalcAutoTP(){
+  const entry=parseNum(document.getElementById('calc-entry').value);
+  const sl=parseNum(document.getElementById('calc-sl').value);
+  if(!Number.isFinite(entry)||!Number.isFinite(sl)||activeRR===null)return;
+  if(!(calcSide==='BUY'?(sl<entry):(sl>entry)))return;
+  const dist=Math.abs(entry-sl);
+  const tp=calcSide==='BUY'?(entry+dist*activeRR):(entry-dist*activeRR);
+  document.getElementById('calc-tp').value=tp.toFixed(2);
+}
+
+function onEntryOrSLChange(){
+  if(activeRR!==null)recalcAutoTP();
+  updateCalc();
+}
+
+function onManualTP(){
+  activeRR=null;
+  syncRRButtons();
+  updateCalc();
+}
+
+function applySuggestedLot(){
+  if(lastSuggestedLot!==null&&lastSuggestedLot>=0.01){
+    document.getElementById('calc-lot').value=lastSuggestedLot.toFixed(2);
+    updateCalc();
+  }
+}
+
+function updateCalc(){
+  const bal=parseNum(document.getElementById('calc-bal').value);
+  const riskPct=parseNum(document.getElementById('calc-risk').value);
+  const lot=parseNum(document.getElementById('calc-lot').value);
+  const entry=parseNum(document.getElementById('calc-entry').value);
+  const sl=parseNum(document.getElementById('calc-sl').value);
+  const tp=parseNum(document.getElementById('calc-tp').value);
+  const unit=100,warns=[];
+
+  const elSLM=document.getElementById('out-sl-money'),elSLD=document.getElementById('out-sl-meta');
+  const elTPM=document.getElementById('out-tp-money'),elTPD=document.getElementById('out-tp-meta');
+  const elRR=document.getElementById('out-rr'),elRRD=document.getElementById('out-rr-meta');
+  const elLS=document.getElementById('out-lot-sug'),elLD=document.getElementById('out-lot-meta');
+  const btnUse=document.getElementById('btn-use-lot'),elWarn=document.getElementById('calc-warn');
+
+  const hasE=Number.isFinite(entry)&&entry>0,hasS=Number.isFinite(sl)&&sl>0,hasT=Number.isFinite(tp)&&tp>0;
+  const hasL=Number.isFinite(lot)&&lot>0,hasB=Number.isFinite(bal)&&bal>0,hasR=Number.isFinite(riskPct)&&riskPct>0;
+  let slDist=NaN,tpDist=NaN;
+  lastSuggestedLot=null;btnUse.hidden=true;
+
+  if(hasE&&hasS){
+    if(!(calcSide==='BUY'?(sl<entry):(sl>entry))){
+      warns.push(calcSide==='BUY'?'Untuk BUY, SL harus lebih rendah dari Entry.':'Untuk SELL, SL harus lebih tinggi dari Entry.');
+      elSLM.textContent='Invalid';elSLD.textContent='Perbaiki posisi SL';
+    }else{
+      slDist=Math.abs(entry-sl);
+      if(hasL){
+        const m=slDist*lot*unit;
+        elSLM.textContent=`-${fmtMoney(m,calcAcct)}`;
+        elSLD.textContent=`Jarak: ${fmtPoints(slDist)}${hasB?` · ${((m/bal)*100).toFixed(2)}%`:''}`;
+      }else{elSLM.textContent='-';elSLD.textContent=`Jarak: ${fmtPoints(slDist)}`;}
+    }
+  }else{elSLM.textContent='-';elSLD.textContent='Isi Entry & SL';}
+
+  if(hasE&&hasT){
+    if(!(calcSide==='BUY'?(tp>entry):(tp<entry))){
+      warns.push(calcSide==='BUY'?'Untuk BUY, TP harus lebih tinggi dari Entry.':'Untuk SELL, TP harus lebih rendah dari Entry.');
+      elTPM.textContent='Invalid';elTPD.textContent='Perbaiki posisi TP';
+    }else{
+      tpDist=Math.abs(tp-entry);
+      if(hasL){
+        const m=tpDist*lot*unit;
+        elTPM.textContent=`+${fmtMoney(m,calcAcct)}`;
+        elTPD.textContent=`Jarak: ${fmtPoints(tpDist)}${hasB?` · ${((m/bal)*100).toFixed(2)}%`:''}`;
+      }else{elTPM.textContent='-';elTPD.textContent=`Jarak: ${fmtPoints(tpDist)}`;}
+    }
+  }else{elTPM.textContent='-';elTPD.textContent='Isi Entry & TP';}
+
+  if(Number.isFinite(slDist)&&slDist>0&&Number.isFinite(tpDist)&&tpDist>0){
+    const rr=tpDist/slDist;
+    elRR.textContent=`1 : ${rr.toFixed(2)}`;
+    elRRD.textContent=rr>=2?'Memenuhi target ≥ 1:2':(rr>=1?'Target moderat':'Rasio < 1:1');
+  }else{elRR.textContent='-';elRRD.textContent='Perlu Entry, SL & TP valid';}
+
+  if(hasB&&hasR&&Number.isFinite(slDist)&&slDist>0){
+    const maxRisk=bal*(riskPct/100);
+    const floored=Math.floor((maxRisk/(slDist*unit))*100)/100;
+    if(floored<0.01){
+      const minRisk=slDist*0.01*unit;
+      elLS.textContent='< 0.01';
+      elLD.textContent=`Batas ${fmtMoney(maxRisk,calcAcct)}; 0.01 lot berisiko ${fmtMoney(minRisk,calcAcct)}`;
+      warns.push('Saran lot < 0.01. Pertimbangkan persempit SL, naikkan saldo, atau mode Cent.');
+    }else{
+      lastSuggestedLot=floored;
+      const act=slDist*floored*unit;
+      elLS.textContent=`${floored.toFixed(2)} lot`;
+      elLD.textContent=`Risiko aktual: ${fmtMoney(act,calcAcct)} (${((act/bal)*100).toFixed(2)}%)`;
+      btnUse.hidden=false;
+    }
+  }else{elLS.textContent='-';elLD.textContent='Isi Saldo, Risiko % & SL';}
+
+  if(hasB&&Number.isFinite(slDist)&&hasL&&(slDist*lot*unit)>bal){
+    warns.push('Peringatan: Risiko SL melebihi saldo akun.');
+  }
+
+  if(warns.length){elWarn.hidden=false;elWarn.innerHTML=warns.map(esc).join('<br>');}
+  else{elWarn.hidden=true;elWarn.textContent='';}
+
+  document.querySelectorAll('#lot-presets button').forEach(b=>{
+    b.classList.toggle('active',hasL&&Math.abs(Number(b.textContent)-lot)<1e-6);
+  });
+}
+
+function sendCalcToJournal(){
+  const entryVal=document.getElementById('calc-entry').value.trim();
+  const slVal=document.getElementById('calc-sl').value.trim();
+  const tpVal=document.getElementById('calc-tp').value.trim();
+  const lotVal=document.getElementById('calc-lot').value.trim()||'0.01';
+  if(!entryVal){alert('Isi Harga Entry di kalkulator terlebih dahulu.');return;}
+  const rrTxt=document.getElementById('out-rr').textContent;
+  showTab('journal',document.getElementById('tab-journal'));
+  document.getElementById('instrument').value='XAUUSD';
+  document.getElementById('tf').value=frame;
+  document.getElementById('side').value=calcSide;
+  document.getElementById('entry').value=entryVal;
+  document.getElementById('exit').value=tpVal;
+  const parts=[`Akun ${calcAcct}`,`Lot ${lotVal}`];
+  if(slVal)parts.push(`SL ${slVal}`);
+  if(tpVal)parts.push(`TP ${tpVal}`);
+  if(rrTxt&&rrTxt!=='-')parts.push(`RR ${rrTxt}`);
+  document.getElementById('note').value=parts.join(' | ');
+  document.getElementById('tradeForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* --- TAB 2: CSV PARSER & INDIKATOR KUANTITATIF --- */
+function parseCSVBars(text){
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(lines.length<10)return {error:'Baris data terlalu sedikit (minimal 30 candle disarankan).'};
+  const sample=lines.slice(0,Math.min(5,lines.length)).join('\n');
+  const cntTab=(sample.match(/\t/g)||[]).length;
+  const cntSemi=(sample.match(/;/g)||[]).length;
+  const cntComma=(sample.match(/,/g)||[]).length;
+  let delim=',';
+  if(cntTab>=cntSemi&&cntTab>=cntComma&&cntTab>0)delim='\t';
+  else if(cntSemi>cntComma&&cntSemi>0)delim=';';
+
+  const splitRow=r=>r.split(delim).map(c=>c.trim().replace(/^"|"$/g,''));
+  const firstCols=splitRow(lines[0]);
+  const hasHeader=firstCols.some(c=>/[a-zA-Z]{2,}/.test(c.replace(/[<>]/g,'')));
+  let idxO=-1,idxH=-1,idxL=-1,idxC=-1,start=0;
+
+  if(hasHeader){
+    start=1;
+    const norm=firstCols.map(c=>c.toLowerCase().replace(/[<>_\s"]/g,''));
+    idxO=norm.findIndex(c=>c==='open'||c==='o');
+    idxH=norm.findIndex(c=>c==='high'||c==='h');
+    idxL=norm.findIndex(c=>c==='low'||c==='l');
+    idxC=norm.findIndex(c=>c==='close'||c==='c'||c==='price');
+  }
+
+  const num=v=>{
+    let s=String(v??'').trim().replace(/"/g,'');
+    if(delim===';'||delim==='\t'){if(s.includes(',')&&!s.includes('.'))s=s.replace(',','.');}
+    return Number(s);
+  };
+
+  if(idxO<0||idxH<0||idxL<0||idxC<0){
+    const probe=splitRow(lines[start]||'');
+    if(probe.length>=6&&/^\d{1,2}:\d{2}/.test(probe[1])){idxO=2;idxH=3;idxL=4;idxC=5;}
+    else if(probe.length>=5){idxO=1;idxH=2;idxL=3;idxC=4;}
+    else if(probe.length===4){idxO=0;idxH=1;idxL=2;idxC=3;}
+    else return {error:'Format kolom OHLC tidak dikenali. Pastikan file berisi kolom Open, High, Low, Close.'};
+  }
+
+  const bars=[];
+  let firstDate='',lastDate='';
+  for(let i=start;i<lines.length;i++){
+    const c=splitRow(lines[i]);
+    if(c.length<=Math.max(idxO,idxH,idxL,idxC))continue;
+    const o=num(c[idxO]),h=num(c[idxH]),l=num(c[idxL]),cl=num(c[idxC]);
+    if(Number.isFinite(o)&&Number.isFinite(h)&&Number.isFinite(l)&&Number.isFinite(cl)&&o>0&&h>0&&l>0&&cl>0&&h>=l){
+      bars.push({o,h,l,c:cl});
+      if(!firstDate&&idxO>0)firstDate=c[0];
+      if(idxO>0)lastDate=c[0];
+    }
+  }
+  if(bars.length<25)return {error:`Hanya terbaca ${bars.length} candle valid. Minimal 25–30 candle untuk menghitung indikator.`};
+  const iso=/^\d{4}[-./]\d{2}[-./]\d{2}/;
+  if(iso.test(firstDate)&&iso.test(lastDate)&&firstDate.slice(0,10)>lastDate.slice(0,10)){
+    bars.reverse();
+  }
+  return {bars,delim:delim==='\t'?'TAB':delim};
+}
+
+function calcEMA(arr,p){
+  if(arr.length<p)return NaN;
+  let sum=0;for(let i=0;i<p;i++)sum+=arr[i];
+  let ema=sum/p;const k=2/(p+1);
+  for(let i=p;i<arr.length;i++)ema=arr[i]*k+ema*(1-k);
+  return ema;
+}
+
+function calcRSI(closes,p=14){
+  if(closes.length<=p)return NaN;
+  let gains=0,losses=0;
+  for(let i=1;i<=p;i++){
+    const d=closes[i]-closes[i-1];
+    if(d>=0)gains+=d;else losses-=d;
+  }
+  let ag=gains/p,al=losses/p;
+  for(let i=p+1;i<closes.length;i++){
+    const d=closes[i]-closes[i-1];
+    ag=(ag*(p-1)+(d>0?d:0))/p;
+    al=(al*(p-1)+(d<0?-d:0))/p;
+  }
+  if(al===0)return ag===0?50:100;
+  return 100-100/(1+(ag/al));
+}
+
+function calcATR(bars,p=14){
+  if(bars.length<=p)return NaN;
+  const trs=[];
+  for(let i=1;i<bars.length;i++){
+    const h=bars[i].h,l=bars[i].l,pc=bars[i-1].c;
+    trs.push(Math.max(h-l,Math.abs(h-pc),Math.abs(l-pc)));
+  }
+  let atr=0;for(let i=0;i<p;i++)atr+=trs[i];
+  atr/=p;
+  for(let i=p;i<trs.length;i++)atr=(atr*(p-1)+trs[i])/p;
+  return atr;
+}
+
+function calcADX(bars,p=14){
+  if(bars.length<p*2+1)return {adx:NaN,pdi:NaN,mdi:NaN};
+  let trSum=0,pSum=0,mSum=0;
+  const dxs=[];let pdi=0,mdi=0;
+  for(let i=1;i<bars.length;i++){
+    const up=bars[i].h-bars[i-1].h;
+    const dn=bars[i-1].l-bars[i].l;
+    const pDM=(up>dn&&up>0)?up:0;
+    const mDM=(dn>up&&dn>0)?dn:0;
+    const tr=Math.max(bars[i].h-bars[i].l,Math.abs(bars[i].h-bars[i-1].c),Math.abs(bars[i].l-bars[i-1].c));
+    if(i<=p){trSum+=tr;pSum+=pDM;mSum+=mDM;}
+    else{
+      trSum=trSum-trSum/p+tr;
+      pSum=pSum-pSum/p+pDM;
+      mSum=mSum-mSum/p+mDM;
+    }
+    if(i>=p){
+      pdi=trSum?100*pSum/trSum:0;
+      mdi=trSum?100*mSum/trSum:0;
+      const dx=(pdi+mdi)?100*Math.abs(pdi-mdi)/(pdi+mdi):0;
+      dxs.push(dx);
+    }
+  }
+  if(dxs.length<p)return {adx:NaN,pdi,mdi};
+  let adx=0;for(let i=0;i<p;i++)adx+=dxs[i];
+  adx/=p;
+  for(let i=p;i<dxs.length;i++)adx=(adx*(p-1)+dxs[i])/p;
+  return {adx,pdi,mdi};
+}
+
+function handleCSVFile(ev){
+  const file=ev.target.files&&ev.target.files[0];
+  if(!file)return;
+  const statusEl=document.getElementById('csv-status');
+  const indEl=document.getElementById('csv-indicators');
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const parsed=parseCSVBars(String(e.target.result||''));
+    if(parsed.error){
+      statusEl.className='calc-warn';
+      statusEl.textContent=parsed.error;
+      indEl.hidden=true;
+      return;
+    }
+    const bars=parsed.bars;
+    const closes=bars.map(b=>b.c);
+    const last=bars[bars.length-1];
+    const ema20=calcEMA(closes,20);
+    const ema50=bars.length>=50?calcEMA(closes,50):NaN;
+    const ema200=bars.length>=200?calcEMA(closes,200):NaN;
+    const rsi=calcRSI(closes,14);
+    const atr=calcATR(bars,14);
+    const {adx,pdi,mdi}=calcADX(bars,14);
+
+    // Bollinger Bands (20,2)
+    const win20=closes.slice(-20);
+    const sma20=win20.reduce((a,b)=>a+b,0)/win20.length;
+    const std20=Math.sqrt(win20.reduce((a,b)=>a+Math.pow(b-sma20,2),0)/win20.length);
+    const bbUp=sma20+2*std20,bbLo=sma20-2*std20;
+    const pctB=(bbUp-bbLo)>0?(last.c-bbLo)/(bbUp-bbLo):0.5;
+
+    // Chandelier Exit (22, 3x ATR)
+    const lookC=bars.slice(-Math.min(22,bars.length));
+    const hh22=Math.max(...lookC.map(b=>b.h)),ll22=Math.min(...lookC.map(b=>b.l));
+    const chanLong=Number.isFinite(atr)?hh22-3*atr:NaN;
+    const chanShort=Number.isFinite(atr)?ll22+3*atr:NaN;
+
+    // Fibonacci (50 bar swing)
+    const lookF=bars.slice(-Math.min(50,bars.length));
+    const hi50=Math.max(...lookF.map(b=>b.h)),lo50=Math.min(...lookF.map(b=>b.l));
+    const span=hi50-lo50;
+    const f382=hi50-span*0.382,f500=hi50-span*0.5,f618=hi50-span*0.618;
+
+    // Swing/SMC (5-bar fractals)
+    const sh=[],sl=[];
+    for(let i=2;i<bars.length-2;i++){
+      if(bars[i].h>bars[i-1].h&&bars[i].h>bars[i-2].h&&bars[i].h>bars[i+1].h&&bars[i].h>bars[i+2].h)sh.push(bars[i].h);
+      if(bars[i].l<bars[i-1].l&&bars[i].l<bars[i-2].l&&bars[i].l<bars[i+1].l&&bars[i].l<bars[i+2].l)sl.push(bars[i].l);
+    }
+    let smcDir='neutral',smcTxt='Netral / Range';
+    if(sh.length>=2&&sl.length>=2){
+      const sh1=sh[sh.length-2],sh2=sh[sh.length-1],sl1=sl[sl.length-2],sl2=sl[sl.length-1];
+      if(last.c>sh2||(sh2>sh1&&sl2>sl1)){smcDir='bull';smcTxt=last.c>sh2?'Bullish BOS':'Bullish HH/HL';}
+      else if(last.c<sl2||(sh2<sh1&&sl2<sl1)){smcDir='bear';smcTxt=last.c<sl2?'Bearish BOS':'Bearish LH/LL';}
+    }
+
+    // Price Action / FVG
+    let paDir='neutral',paTxt='Netral';
+    const rng=last.h-last.l,body=Math.abs(last.c-last.o);
+    const lowW=Math.min(last.o,last.c)-last.l,upW=last.h-Math.max(last.o,last.c);
+    const fvgBull=bars.length>=3&&bars[bars.length-3].h<last.l;
+    const fvgBear=bars.length>=3&&bars[bars.length-3].l>last.h;
+    if((rng>0&&lowW>=body*1.5&&lowW>=rng*0.5&&last.c>=last.l+rng*0.55)||fvgBull){
+      paDir='bull';paTxt=fvgBull?'Bullish FVG':'Bullish Rejection';
+    }else if((rng>0&&upW>=body*1.5&&upW>=rng*0.5&&last.c<=last.h-rng*0.55)||fvgBear){
+      paDir='bear';paTxt=fvgBear?'Bearish FVG':'Bearish Rejection';
+    }
+
+    // Auto-fill form
+    const emaBias=Number.isFinite(ema50)?(ema20>ema50?'bull':(ema20<ema50?'bear':'neutral')):(last.c>ema20?'bull':'bear');
+    const htfBias=Number.isFinite(ema200)?(last.c>ema200&&ema50>ema200?'bull':(last.c<ema200&&ema50<ema200?'bear':'neutral')):emaBias;
+    document.getElementById('an-htf').value=htfBias;
+    document.getElementById('an-smc').value=smcDir;
+    document.getElementById('an-ema').value=emaBias;
+    document.getElementById('an-pa').value=paDir;
+    if(Number.isFinite(rsi))document.getElementById('an-rsi').value=rsi.toFixed(1);
+    if(Number.isFinite(adx))document.getElementById('an-adx').value=adx.toFixed(1);
+    document.getElementById('an-price').value=last.c.toFixed(2);
+    if(Number.isFinite(atr))document.getElementById('an-atr').value=atr.toFixed(2);
+
+    statusEl.className='calc-ok';
+    statusEl.textContent=`Berhasil membaca ${bars.length} candle dari ${file.name} (delimiter: ${parsed.delim}). Form analisis otomatis diisi.`;
+    indEl.hidden=false;
+    indEl.innerHTML=`
+      <div class="grid3">
+        <div class="ind-box"><span class="label">CLOSE TERAKHIR</span><b>${last.c.toFixed(2)}</b><small>Swing 50: ${lo50.toFixed(1)}–${hi50.toFixed(1)}</small></div>
+        <div class="ind-box"><span class="label">EMA 20 / 50</span><b>${ema20.toFixed(1)} / ${Number.isFinite(ema50)?ema50.toFixed(1):'n/a'}</b><small>EMA200: ${Number.isFinite(ema200)?ema200.toFixed(1):'butuh ≥200'}</small></div>
+        <div class="ind-box"><span class="label">RSI (14)</span><b>${Number.isFinite(rsi)?rsi.toFixed(1):'n/a'}</b><small>ATR14: ${Number.isFinite(atr)?'$'+atr.toFixed(2):'n/a'}</small></div>
+        <div class="ind-box"><span class="label">ADX (14)</span><b>${Number.isFinite(adx)?adx.toFixed(1):'n/a'}</b><small>+DI ${Number.isFinite(pdi)?pdi.toFixed(0):'-'} / -DI ${Number.isFinite(mdi)?mdi.toFixed(0):'-'}</small></div>
+        <div class="ind-box"><span class="label">BOLLINGER %B</span><b>${(pctB*100).toFixed(0)}%</b><small>${bbLo.toFixed(1)} – ${bbUp.toFixed(1)}</small></div>
+        <div class="ind-box"><span class="label">SMC / PA</span><b>${esc(smcTxt)}</b><small>${esc(paTxt)}</small></div>
+      </div>
+      <div class="grid2" style="margin-top:7px">
+        <div class="ind-box"><span class="label">CHANDELIER EXIT (22, 3×ATR)</span><b>L: ${Number.isFinite(chanLong)?chanLong.toFixed(2):'-'} | S: ${Number.isFinite(chanShort)?chanShort.toFixed(2):'-'}</b><small>Referensi trailing stop</small></div>
+        <div class="ind-box"><span class="label">FIBONACCI (50 BAR)</span><b>38.2%: ${f382.toFixed(1)} · 50%: ${f500.toFixed(1)}</b><small>Golden 61.8%: ${f618.toFixed(2)}</small></div>
+      </div>`;
+    updateAnalysis();
+  };
+  reader.readAsText(file);
+}
+
+/* --- MESIN SKOR KONFLUENSI & BAYESIAN --- */
+function updateAnalysis(){
+  const htf=document.getElementById('an-htf').value;
+  const smc=document.getElementById('an-smc').value;
+  const ema=document.getElementById('an-ema').value;
+  const pa=document.getElementById('an-pa').value;
+  const rsiRaw=parseNum(document.getElementById('an-rsi').value);
+  const adxRaw=parseNum(document.getElementById('an-adx').value);
+  const priorRaw=parseNum(document.getElementById('an-prior').value);
+  const price=parseNum(document.getElementById('an-price').value);
+  const atr=parseNum(document.getElementById('an-atr').value);
+
+  const rsi=Number.isFinite(rsiRaw)?Math.max(0,Math.min(100,rsiRaw)):50;
+  const adx=Number.isFinite(adxRaw)?Math.max(0,Math.min(100,adxRaw)):22;
+  const p0=Number.isFinite(priorRaw)?Math.max(20,Math.min(80,priorRaw))/100:0.5;
+
+  let score=0,logLR=0;
+  const items=[];
+
+  const mapSig=(label,val,pts,lr)=>{
+    if(val==='bull'){score+=pts;logLR+=Math.log(lr);items.push([label,`+${pts}`,'pos']);}
+    else if(val==='bear'){score-=pts;logLR-=Math.log(lr);items.push([label,`-${pts}`,'neg']);}
+    else items.push([label,'0','neu']);
+  };
+  mapSig('Tren HTF (H4/D1)',htf,20,1.6);
+  mapSig('Struktur / SMC',smc,25,1.8);
+  mapSig('Posisi EMA (20/50)',ema,20,1.45);
+  mapSig('Price Action / FVG',pa,20,1.5);
+
+  if(adx>=25){
+    if(rsi>50&&rsi<=70){score+=15;logLR+=Math.log(1.25);items.push([`RSI ${rsi.toFixed(0)} (Momentum Bull)`,'+15','pos']);}
+    else if(rsi>70){score+=5;logLR+=Math.log(1.05);items.push([`RSI ${rsi.toFixed(0)} (Overbought tren)`,'+5','neu']);}
+    else if(rsi>=30&&rsi<50){score-=15;logLR-=Math.log(1.25);items.push([`RSI ${rsi.toFixed(0)} (Momentum Bear)`,'-15','neg']);}
+    else if(rsi<30){score-=5;logLR-=Math.log(1.05);items.push([`RSI ${rsi.toFixed(0)} (Oversold tren)`,'-5','neu']);}
+    else items.push([`RSI ${rsi.toFixed(0)} (Netral)`,'0','neu']);
+  }else{
+    if(rsi<=32){score+=15;logLR+=Math.log(1.35);items.push([`RSI ${rsi.toFixed(0)} (Oversold range)`,'+15','pos']);}
+    else if(rsi>=68){score-=15;logLR-=Math.log(1.35);items.push([`RSI ${rsi.toFixed(0)} (Overbought range)`,'-15','neg']);}
+    else items.push([`RSI ${rsi.toFixed(0)} (Netral range)`,'0','neu']);
+  }
+
+  let regime='TRANSISI',mul=0.9;
+  if(adx>=25){regime='TRENDING KUAT';mul=1.1;}
+  else if(adx<20){regime='SIDEWAYS / LEMAH';mul=0.7;}
+  document.getElementById('adx-regime-pill').textContent=`ADX ${adx.toFixed(0)} · ${regime}`;
+
+  const postLogOdds=Math.log(p0/(1-p0))+logLR*mul;
+  const pBuy=Math.max(0.03,Math.min(0.97,1/(1+Math.exp(-postLogOdds))));
+  const pSell=1-pBuy;
+
+  const box=document.getElementById('an-verdict');
+  const vt=document.getElementById('an-verdict-text');
+  box.classList.remove('buy','sell','wait');
+  if(score>=35&&pBuy>=0.65){box.classList.add('buy');vt.textContent='BIAS BUY';}
+  else if(score<=-35&&pSell>=0.65){box.classList.add('sell');vt.textContent='BIAS SELL';}
+  else{box.classList.add('wait');vt.textContent='WAIT / KONFLUENSI LEMAH';}
+
+  document.getElementById('an-score-text').textContent=`${score>0?'+':''}${score} / 100`;
+  document.getElementById('an-bar-buy').style.width=`${(pBuy*100).toFixed(1)}%`;
+  document.getElementById('an-bar-sell').style.width=`${(pSell*100).toFixed(1)}%`;
+  document.getElementById('an-prob-buy').textContent=`BUY: ${(pBuy*100).toFixed(1)}%`;
+  document.getElementById('an-prob-sell').textContent=`SELL: ${(pSell*100).toFixed(1)}%`;
+  document.getElementById('an-breakdown').innerHTML=items.map(([k,v,c])=>`<li><span>${esc(k)}</span><span class="${c}">${esc(v)}</span></li>`).join('')+
+    `<li><span>Bobot Rezim ADX (×${mul.toFixed(1)})</span><span class="neu">${esc(regime)}</span></li>`;
+
+  const atrBox=document.getElementById('an-atr-box');
+  if(Number.isFinite(price)&&price>0&&Number.isFinite(atr)&&atr>0){
+    const slD=atr*1.5,tpD=atr*3.0;
+    lastAnalysisATR={price,slD,tpD,atr};
+    atrBox.hidden=false;
+    document.getElementById('atr-buy-txt').textContent=`SL ${(price-slD).toFixed(2)} | TP ${(price+tpD).toFixed(2)}`;
+    document.getElementById('atr-buy-meta').textContent=`Entry ${price.toFixed(2)} · Jarak SL $${slD.toFixed(2)}`;
+    document.getElementById('atr-sell-txt').textContent=`SL ${(price+slD).toFixed(2)} | TP ${(price-tpD).toFixed(2)}`;
+    document.getElementById('atr-sell-meta').textContent=`Entry ${price.toFixed(2)} · Jarak SL $${slD.toFixed(2)}`;
+  }else{
+    lastAnalysisATR=null;
+    atrBox.hidden=true;
+  }
+}
+
+function sendAnalysisToCalc(side){
+  if(!lastAnalysisATR)return;
+  const {price,slD}=lastAnalysisATR;
+  showTab('home',document.getElementById('tab-home'));
+  setCalcSide(side);
+  activeRR=2;syncRRButtons();
+  document.getElementById('calc-entry').value=price.toFixed(2);
+  document.getElementById('calc-sl').value=(side==='BUY'?price-slD:price+slD).toFixed(2);
+  recalcAutoTP();
+  updateCalc();
+  document.getElementById('calc-panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* --- EVALUASI STATISTIK, KELLY & MONTE CARLO --- */
+function getTradeDiff(t){
+  if(typeof t.diff==='number'&&Number.isFinite(t.diff))return t.diff;
+  const a=parseNum(t.entry),b=parseNum(t.exit);
+  if(Number.isFinite(a)&&Number.isFinite(b))return t.side==='BUY'?(b-a):(a-b);
+  return NaN;
+}
+
+function computeStats(){
+  const n=trades.length;
+  const wins=trades.filter(t=>t.result==='WIN').length;
+  const losses=trades.filter(t=>t.result==='LOSS').length;
+  const wr=n>0?wins/n:0;
+  const posDiffs=[],negDiffs=[];
+  const byTF={};
+  trades.forEach(t=>{
+    const d=getTradeDiff(t);
+    if(Number.isFinite(d)){if(d>0)posDiffs.push(d);else if(d<0)negDiffs.push(Math.abs(d));}
+    const tfKey=t.tf||'Umum';
+    if(!byTF[tfKey])byTF[tfKey]={w:0,t:0};
+    byTF[tfKey].t++;
+    if(t.result==='WIN')byTF[tfKey].w++;
+  });
+  const grossWin=posDiffs.reduce((a,b)=>a+b,0);
+  const grossLoss=negDiffs.reduce((a,b)=>a+b,0);
+  const avgWin=posDiffs.length?grossWin/posDiffs.length:0;
+  const avgLoss=negDiffs.length?grossLoss/negDiffs.length:0;
+  const payoff=(avgWin>0&&avgLoss>0)?avgWin/avgLoss:NaN;
+  const pf=grossLoss>0?grossWin/grossLoss:(grossWin>0?Infinity:NaN);
+  const exp=n>0?(wr*avgWin)-((1-wr)*avgLoss):NaN;
+  const kellyFull=Number.isFinite(payoff)?(wr-(1-wr)/payoff):NaN;
+  return {n,wins,losses,wr,grossWin,grossLoss,avgWin,avgLoss,payoff,pf,exp,kellyFull,byTF};
+}
+
+function renderEval(){
+  const s=computeStats();
+  document.getElementById('total').textContent=s.n;
+  document.getElementById('wl').textContent=`${s.wins} / ${s.losses}`;
+  document.getElementById('home-wr').textContent=s.n?`${(s.wr*100).toFixed(1)}%`:'-';
+  document.getElementById('home-pf').textContent=Number.isFinite(s.pf)?s.pf.toFixed(2):(s.pf===Infinity?'∞':'-');
+
+  document.getElementById('ev-sample-pill').textContent=`${s.n} TRADE`;
+  document.getElementById('ev-wr').textContent=s.n?`${(s.wr*100).toFixed(1)}%`:'-';
+  document.getElementById('ev-wl').textContent=`${s.wins} Win / ${s.losses} Loss`;
+  document.getElementById('ev-pf').textContent=Number.isFinite(s.pf)?s.pf.toFixed(2):(s.pf===Infinity?'∞ (0 loss)':'-');
+  document.getElementById('ev-payoff').textContent=`Payoff (b): ${Number.isFinite(s.payoff)?s.payoff.toFixed(2)+'×':'-'}`;
+  document.getElementById('ev-exp').textContent=Number.isFinite(s.exp)?`${s.exp>=0?'+':''}${s.exp.toFixed(2)}/oz`:'-';
+  document.getElementById('ev-avg').textContent=`Avg W/L: +${s.avgWin.toFixed(2)} / -${s.avgLoss.toFixed(2)}`;
+
+  const elK=document.getElementById('ev-kelly'),elKM=document.getElementById('ev-kelly-meta');
+  if(!Number.isFinite(s.kellyFull)){
+    elK.textContent='-';elKM.textContent='Perlu min. 1 win & 1 loss';
+  }else if(s.kellyFull<=0){
+    elK.textContent='0.00%';elKM.textContent='Edge negatif — hindari naikkan risiko';
+  }else{
+    const qk=Math.min(3,s.kellyFull*0.25*100);
+    const hk=s.kellyFull*0.5*100;
+    elK.textContent=`${qk.toFixed(2)}%`;
+    elKM.textContent=`Half: ${hk.toFixed(1)}% · Full: ${(s.kellyFull*100).toFixed(1)}%${s.n<10?' (sampel <10)':''}`;
+  }
+
+  const tfKeys=Object.keys(s.byTF);
+  const tfWrap=document.getElementById('ev-tf-wrap');
+  if(tfKeys.length){
+    tfWrap.hidden=false;
+    document.getElementById('ev-tf-grid').innerHTML=tfKeys.map(k=>{
+      const d=s.byTF[k];const p=d.t?((d.w/d.t)*100).toFixed(0):'0';
+      return `<div class="tf-chip"><span class="label">${esc(k)} (${d.t})</span><b>${p}%</b></div>`;
+    }).join('');
+  }else tfWrap.hidden=true;
+
+  const srcNote=document.getElementById('mc-source-note');
+  const pill=document.getElementById('mc-mode-pill');
+  if(s.n>=5&&Number.isFinite(s.payoff)){
+    pill.textContent='DATA JURNAL';
+    srcNote.textContent=`Memakai data jurnal aktual: Win Rate ${(s.wr*100).toFixed(1)}% & Payoff ${s.payoff.toFixed(2)}× (${s.n} trade).`;
+  }else{
+    pill.textContent='MODE DEFAULT';
+    srcNote.textContent='Jurnal belum mencapai 5 trade dengan data win+loss lengkap, jadi simulasi memakai asumsi default: Win Rate 50% & Payoff 2.00× (R:R 1:2).';
+  }
+}
+
+function pct(sorted,q){
+  return sorted[Math.min(sorted.length-1,Math.max(0,Math.floor(q*(sorted.length-1))))];
+}
+
+function runMonteCarlo(){
+  const bal0=parseNum(document.getElementById('mc-bal').value);
+  const riskPct=parseNum(document.getElementById('mc-risk').value);
+  const runs=Number(document.getElementById('mc-runs').value)||500;
+  const steps=Number(document.getElementById('mc-trades').value)||30;
+  if(!Number.isFinite(bal0)||bal0<=0||!Number.isFinite(riskPct)||riskPct<=0||riskPct>20){
+    alert('Masukkan saldo awal > 0 dan risiko per trade antara 0.1% hingga 20%.');
+    return;
+  }
+  const s=computeStats();
+  const useJournal=s.n>=5&&Number.isFinite(s.payoff);
+  const p=useJournal?s.wr:0.5;
+  const b=useJournal?s.payoff:2.0;
+
+  const cols=Array.from({length:steps+1},()=>[]);
+  const maxDDs=[];
+  let ruinCnt=0;
+  const rFrac=riskPct/100;
+
+  for(let r=0;r<runs;r++){
+    let eq=bal0,peak=bal0,maxDD=0;
+    cols[0].push(eq);
+    for(let t=1;t<=steps;t++){
+      const riskAmt=eq*rFrac;
+      eq+=Math.random()<p?(riskAmt*b):(-riskAmt);
+      if(eq<0)eq=0;
+      if(eq>peak)peak=eq;
+      const dd=peak>0?(peak-eq)/peak:0;
+      if(dd>maxDD)maxDD=dd;
+      cols[t].push(eq);
+    }
+    maxDDs.push(maxDD);
+    if(maxDD>=0.20)ruinCnt++;
+  }
+
+  const p10=[],p50=[],p90=[];
+  for(let t=0;t<=steps;t++){
+    const col=cols[t].sort((a,c)=>a-c);
+    p10.push(pct(col,0.10));p50.push(pct(col,0.50));p90.push(pct(col,0.90));
+  }
+  maxDDs.sort((a,c)=>a-c);
+  const dd50=pct(maxDDs,0.50)*100,dd95=pct(maxDDs,0.95)*100;
+  const ruinPct=(ruinCnt/runs)*100;
+
+  const minY=Math.min(...p10,bal0)*0.96;
+  const maxY=Math.max(...p90,bal0)*1.04;
+  const spanY=maxY-minY||1;
+  const W=340,H=165,pl=44,pr=8,pt=12,pb=20;
+  const xOf=i=>pl+(i/steps)*(W-pl-pr);
+  const yOf=v=>pt+(1-(v-minY)/spanY)*(H-pt-pb);
+  const line=arr=>arr.map((v,i)=>`${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+  const yBase=yOf(bal0);
+
+  document.getElementById('mc-svg').innerHTML=`
+    <g stroke="#203047" stroke-dasharray="3 3" stroke-width="0.8">
+      <path d="M${pl} ${pt}H${W-pr}M${pl} ${((pt+H-pb)/2).toFixed(1)}H${W-pr}M${pl} ${H-pb}H${W-pr}"/>
+    </g>
+    <path d="M${pl} ${yBase.toFixed(1)}H${W-pr}" stroke="#7e90aa" stroke-dasharray="2 3" stroke-width="1"/>
+    <path d="${line(p10)}" fill="none" stroke="#ff6685" stroke-width="1.8"/>
+    <path d="${line(p50)}" fill="none" stroke="#f5b942" stroke-width="2.2"/>
+    <path d="${line(p90)}" fill="none" stroke="#13d9a0" stroke-width="1.8"/>
+    <g fill="#8294ac" font-size="8.5" font-family="Arial,sans-serif">
+      <text x="2" y="${pt+4}">${maxY.toFixed(0)}</text>
+      <text x="2" y="${((pt+H-pb)/2)+3}">${((maxY+minY)/2).toFixed(0)}</text>
+      <text x="2" y="${H-pb+2}">${minY.toFixed(0)}</text>
+      <text x="${pl}" y="${H-5}">0</text>
+      <text x="${W-pr}" y="${H-5}" text-anchor="end">${steps} trade</text>
+    </g>`;
+
+  document.getElementById('mc-output').hidden=false;
+  document.getElementById('mc-p50').textContent=`${p50[steps].toFixed(0)}`;
+  document.getElementById('mc-p90-p10').textContent=`P10: ${p10[steps].toFixed(0)} · P90: ${p90[steps].toFixed(0)}`;
+  document.getElementById('mc-dd95').textContent=`-${dd95.toFixed(1)}%`;
+  document.getElementById('mc-dd50').textContent=`Median DD: -${dd50.toFixed(1)}%`;
+  document.getElementById('mc-ruin').textContent=`${ruinPct.toFixed(1)}%`;
+  document.getElementById('mc-param').textContent=`WR ${(p*100).toFixed(0)}% · ${b.toFixed(2)}×`;
+  document.getElementById('mc-param-sub').textContent=`${useJournal?'Jurnal Aktual':'Default'} · ${runs}×${steps}`;
+}
+
+/* --- NAVIGASI & JURNAL --- */
+function showTab(id,btn){
+  document.querySelectorAll('section[id]').forEach(s=>s.hidden=s.id!==id);
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(id==='journal'){renderTrades();renderEval();}
+  if(id==='analysis')updateAnalysis();
+}
+
+function renderTrades(){
+  renderEval();
+  document.getElementById('trades').innerHTML=trades.map(t=>{
+    const tfTag=t.tf?` · ${esc(t.tf)}`:'';
+    const d=getTradeDiff(t);
+    const diffTag=Number.isFinite(d)?` | Selisih: ${d>=0?'+':''}${d.toFixed(2)}`:'';
+    return `<article class="trade"><button type="button" onclick="removeTrade(${Number(t.id)})">Hapus</button><b>${esc(t.instrument||'XAUUSD')}${tfTag} · ${esc(t.side)} · ${esc(t.result)}</b><p class="muted">Masuk: ${esc(t.entry)} | Keluar: ${esc(t.exit)}${diffTag}</p><small>${esc(t.note||'Tanpa catatan')} · ${esc(t.date)}</small></article>`;
+  }).join('')||'<p class="muted">Belum ada catatan latihan XAUUSD.</p>';
+}
+
+document.getElementById('tradeForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const entry=document.getElementById('entry').value.trim();
+  const exit=document.getElementById('exit').value.trim();
+  const side=document.getElementById('side').value;
+  const tf=document.getElementById('tf').value;
+  const a=parseNum(entry),b=parseNum(exit);
+  if(!Number.isFinite(a)||!Number.isFinite(b)){alert('Masukkan angka harga XAUUSD yang valid.');return;}
+  const diff=side==='BUY'?(b-a):(a-b);
+  trades.unshift({
+    id:Date.now(),instrument:'XAUUSD',tf,side,entry,exit,
+    diff:Number(diff.toFixed(2)),
+    note:document.getElementById('note').value.trim(),
+    result:diff>=0?'WIN':'LOSS',
+    date:new Date().toLocaleDateString('id-ID')
+  });
+  localStorage.setItem('zf-apex-journal',JSON.stringify(trades));
+  e.target.reset();
+  document.getElementById('instrument').value='XAUUSD';
+  document.getElementById('tf').value=frame;
+  renderTrades();
+});
+
+function removeTrade(id){
+  trades=trades.filter(t=>t.id!==id);
+  localStorage.setItem('zf-apex-journal',JSON.stringify(trades));
+  renderTrades();
+}
+
+function exportJournalCSV(){
+  if(!trades.length){alert('Belum ada catatan jurnal untuk diekspor.');return;}
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const rows=['Tanggal,Instrumen,Timeframe,Posisi,Entry,Exit,Selisih,Hasil,Catatan'];
+  trades.forEach(t=>{
+    const d=getTradeDiff(t);
+    rows.push([t.date,t.instrument||'XAUUSD',t.tf||'',t.side,t.entry,t.exit,Number.isFinite(d)?d.toFixed(2):'',t.result,t.note||''].map(q).join(','));
+  });
+  const blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`zf-apex-xauusd-journal.csv`;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+renderChoices();
+renderChart();
+updateCalc();
+updateAnalysis();
+renderTrades();
+</script>
+</body>
+</html>
